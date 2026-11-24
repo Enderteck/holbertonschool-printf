@@ -4,13 +4,16 @@
 void print_vartype(char type, va_list args)
 {
 	switch (type)
-		case i:
-		case d:
+		case 'i':
+		case 'd':
 			_putnbr(va_args(args, int));
 			break;
-		case c
+		case 'c':
 			_putchar((char)va_args(args, int));
-		case u
+			break;
+		case 'u':
+			_put_u_nbr((unsigned int)va_args(args, int));
+			break;
 }
 
 /**

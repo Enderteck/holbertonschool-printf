@@ -19,7 +19,7 @@ void _putnbr(int nbr)
 	ft_putchar((nbr % 10) + '0');
 }
 
-void _put_u_nbr(int nbr)
+void _put_u_nbr(unsigned int nbr)
 {
 	if (nbr >= 10)
 	{
