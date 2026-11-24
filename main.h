@@ -2,7 +2,8 @@
 #define MAIN_H
 #include <stdarg.h>
 #include <unistd.h>
+#include <stdlib.h>
 
-void _printf(char *str, ...);
+int _printf(char *str, ...);
 
 #endif
