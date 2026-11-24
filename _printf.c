@@ -1,11 +1,10 @@
 #include "main.h"
 
 
-void *function(va_list args)
+void *get_print_ft(char type, va_list args)
 {
-	
-}
 
+}
 
 /**
  * _printf - Remaking of the printf function
@@ -26,7 +25,6 @@ int _printf(char *str, ...)
 		if (str[i] == '%' && str[i + 1] != 0)
 		{
 			i++;
-			
 		}
 		else
 			_putchar(str[i])
