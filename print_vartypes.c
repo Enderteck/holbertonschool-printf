@@ -37,7 +37,7 @@ void _put_octal(int nbr)
 	ft_putchar((nbr % 8) + '0');
 }
 
-void _put_hexa(int nbr)
+void _put_hexa(int nbr, int up_cs)
 {
 	if (nbr >= 8)
 	{
