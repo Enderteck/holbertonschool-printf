@@ -7,6 +7,7 @@ Un super projet par deux super personnes
 Return: 
 
 - [ ] le nombre de caractères écrits
+- [ ] O
 
 Peut imprimer:
 

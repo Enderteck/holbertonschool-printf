@@ -1,13 +1,50 @@
 #include "main.h"
 
 /**
- * _printf - Desc
+ * _printf - Remaking of the printf function
  * @str: Given string to print & replace the % in
  *
- * Return: void
+ * Return: Number of characters printed or -1 if error
  */
-void _printf(char *str, ...)
+int _printf(char *str, ...)
 {
-	puts("Hello world!");
-	return (0);
+	int i;
+	va_list args;
+
+	if (str == NULL || str[0] == 0)
+		return (-1);
+	va_start(args, str);
+	for (i = 0; str[i]; i++)
+	{
+		if (str[i] == '%' && str[i + 1] != 0)
+		{
+			i++;
+			switch (str[i])
+		}
+		else
+			_putchar(str[i])
+	}
+	va_end(args);
 }
+
+// switch (str[i])
+// {
+// case 'c':
+// 	printf("%s%c", sep, va_arg(args, int));
+// 	break;
+// case 'i':
+// 	printf("%s%d", sep, va_arg(args, int));
+// 	break;
+// case 'f':
+// 	printf("%s%f", sep, va_arg(args, double));
+// 	break;
+// case 's':
+// 	s = va_arg(args, char *);
+// 	if (!s)
+// 		s = "(nil)";
+// 	printf("%s%s", sep, s);
+// 	break;
+// default:
+// 	i++;
+// 	continue;
+// }
