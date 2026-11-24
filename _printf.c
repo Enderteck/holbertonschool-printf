@@ -1,9 +1,16 @@
 #include "main.h"
 
 
-void *get_print_ft(char type, va_list args)
+void print_vartype(char type, va_list args)
 {
-
+	switch (type)
+		case i:
+		case d:
+			_putnbr(va_args(args, int));
+			break;
+		case c
+			_putchar((char)va_args(args, int));
+		case u
 }
 
 /**

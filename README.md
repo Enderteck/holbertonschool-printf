@@ -15,10 +15,10 @@ Pour le débogage:
 
 ## Fonctions:
 
-- [ ] void _putnbr(int nbr);
-- [ ] void _put_u_nbr(int nbr);
-- [ ] void _putchar(char c);
-- [ ] void _putstr(char *str);
+- [x] void _putnbr(int nbr);
+- [x] void _put_u_nbr(int nbr);
+- [x] void _putchar(char c);
+- [x] void _putstr(char *str);
 - [ ] int _printf(char *str, ...);
 
 ## Return: 
