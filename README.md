@@ -7,26 +7,26 @@ Récréation simplifiée de printf() de <stdio.h>
 
 `gcc *.c -Wall -Werror -Wextra -pedantic -std=gnu89 -Wno-format`
 
-Pour le débogage:
+Avec l'option pour le débogage:
 
 `gcc *.c -Wall -Werror -Wextra -pedantic -std=gnu89 -Wno-format -g`
 
-# Fonctionalités à implémenter:
+# Fonctionalitées à implémenter:
 
 ## Fonctions:
 
-- [x] void _putnbr(int nbr);
-- [x] void _put_u_nbr(int nbr);
-- [x] void _putchar(char c);
-- [x] void _putstr(char *str);
-- [ ] int _printf(char *str, ...);
+- [x] void _putnbr(int nbr): <br> Permet d'imprimer les int.
+- [x] void _put_u_nbr(int nbr): <br> Permet d'imprimer les unsigned int.
+- [x] void _putchar(char c): <br> Permet d'imprimer les char.
+- [x] void _putstr(char *str): <br> Permet d'imprimer les Strings (char *)
+- [ ] int _printf(char *str, ...): <br> Fonction principale qui apelle toutes les autres.
 
-## Return: 
+## _printf doit renvoyer: 
 
-- [ ] le nombre de caractères écrits
-- [ ] -1
+- [ ] Soit le nombre de caractères qu'elle écrit
+- [ ] Soit -1 si ce n'est pas possible
 
-## Peut imprimer:
+## _printf peut imprimer:
 
 - [ ] La string passée sans les %*
 - [ ] %d & %i
@@ -38,16 +38,15 @@ Pour le débogage:
 
 # Organisation des fichiers:
 
-_printf.c:
+## _printf.c:
 
 Fichier principal de la fonction & des fonction importantes
 
-print_fts:
+## print_fts:
 
-Fonctions de base pour imprimer du texte (putchar & putstr)
+Fonctions de base permettant d'imprimer du texte avec write (putchar & putstr)
 
-print_vartypes
+## print_vartypes:
 
-Fonctions qui impriment chaque type de variable
-
+Fonctions qui permettent l'impresion de chaque type de variable
 
