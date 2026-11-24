@@ -1,5 +1,12 @@
 #include "main.h"
 
+
+void *function(va_list args)
+{
+	
+}
+
+
 /**
  * _printf - Remaking of the printf function
  * @str: Given string to print & replace the % in
@@ -19,7 +26,7 @@ int _printf(char *str, ...)
 		if (str[i] == '%' && str[i + 1] != 0)
 		{
 			i++;
-			switch (str[i])
+			
 		}
 		else
 			_putchar(str[i])
