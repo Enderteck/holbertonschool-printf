@@ -1,7 +1,6 @@
 # Projet holbertonschool-printf
 
-Un super projet par deux super personnes.
-Récréation simplifiée de printf() de <stdio.h>
+Récréation simplifiée de la fonction printf() de la librairie <stdio.h>
 
 # Commande de compilation:
 
@@ -13,14 +12,6 @@ Avec l'option pour le débogage:
 
 # Fonctionalitées à implémenter:
 
-## Fonctions:
-
-- [x] void _putnbr(int nbr): <br> Permet d'imprimer les int.
-- [x] void _put_u_nbr(int nbr): <br> Permet d'imprimer les unsigned int.
-- [x] void _putchar(char c): <br> Permet d'imprimer les char.
-- [x] void _putstr(char *str): <br> Permet d'imprimer les Strings (char *)
-- [ ] int _printf(char *str, ...): <br> Fonction principale qui apelle toutes les autres.
-
 ## _printf doit renvoyer: 
 
 - [ ] Soit le nombre de caractères qu'elle écrit
@@ -29,12 +20,22 @@ Avec l'option pour le débogage:
 ## _printf peut imprimer:
 
 - [ ] La string passée sans les %*
-- [ ] %d & %i
-- [ ] %u
-- [ ] %o
-- [ ] %x
-- [ ] %c
-- [ ] %s
+- [ ] Nombres décimaux entiers avec %d & %i
+- [ ] Nombres décimaux entiers naturels avec %u
+- [ ] Nombres octaux avec %o
+- [ ] Nombres hexadécimaux avec %x
+- [ ] Caractères avec %c
+- [ ] Suites de caractères avec %s
+
+## Fonctions:
+
+- [x] void _putchar(char c): <br> Permet d'imprimer les char.
+- [x] void _putstr(char *str): <br> Permet d'imprimer les Strings (char *)
+- [x] void _putnbr(int nbr): <br> Permet d'imprimer les int.
+- [x] void _put_u_nbr(int nbr): <br> Permet d'imprimer les unsigned int.
+- [ ] void _put_octal(int nbr): <br> Permet d'imprimer les int en format octal.
+- [ ] void _put_hexa(int nbr): <br> Permet d'imprimer les int en format hexadécimal.
+- [ ] int _printf(char *str, ...): <br> Fonction principale qui apelle toutes les autres.
 
 # Organisation des fichiers:
 
