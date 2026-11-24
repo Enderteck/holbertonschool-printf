@@ -1,10 +1,12 @@
-# holbertonschool-printf
-Un super projet par deux super personnes
+# Projet holbertonschool-printf
 
+Un super projet par deux super personnes.
 
-À implémenter:
+Récréation simplifiée de printf() de <stdio.h>
 
-Fonctions:
+# Fonctionalités à implémenter:
+
+## Fonctions:
 
 - [ ] void _putnbr(int nbr);
 - [ ] void _put_u_nbr(int nbr);
@@ -12,14 +14,14 @@ Fonctions:
 - [ ] void _putnbr(int nbr);
 - [ ] int _printf(char *str, ...);
 
-Return: 
+## Return: 
 
 - [ ] le nombre de caractères écrits
 - [ ] -1
 
-Peut imprimer:
+## Peut imprimer:
 
-- [ ] String
+- [ ] La string passée sans les %*
 - [ ] %d & %i
 - [ ] %u
 - [ ] %o
@@ -27,8 +29,7 @@ Peut imprimer:
 - [ ] %c
 - [ ] %s
 
-
-Organisation des fichiers:
+# Organisation des fichiers:
 
 _printf.c:
 
