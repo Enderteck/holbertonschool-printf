@@ -1,8 +1,15 @@
 # Projet holbertonschool-printf
 
 Un super projet par deux super personnes.
-
 Récréation simplifiée de printf() de <stdio.h>
+
+# Commande de compilation:
+
+`gcc *.c -Wall -Werror -Wextra -pedantic -std=gnu89 -Wno-format`
+
+Pour le débogage:
+
+`gcc *.c -Wall -Werror -Wextra -pedantic -std=gnu89 -Wno-format -g`
 
 # Fonctionalités à implémenter:
 
