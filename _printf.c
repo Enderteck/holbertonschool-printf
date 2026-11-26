@@ -89,6 +89,12 @@ int _printf(const char *str, ...)
 	{
 		if (str[i] == '%' && type_check(str[i + 1]))
 			print_vartype(str[i++ + 1], args, &length);
+/*      Removes a % if there are two in a row       */
+/*		else if (str[i] == '%' && str[i + 1] == '%')*/
+/*		{*/
+/*			_putchar('%', &length);*/
+/*			i++;*/
+/*		}*/
 		else
 			_putchar(str[i], &length);
 	}
