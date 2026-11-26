@@ -7,9 +7,9 @@
 void _putchar(char c, int length);
 void _putstr(char *str, int length);
 void _putnbr(int nbr, int length);
-void _put_u_nbr(int nbr, int length);
-void _put_octal(int nbr, int length);
-void _put_hexa(int nbr, int up_cs, int length);
-int _printf(char *str, ...);
+void _put_uint(int nbr, int length);
+void _put_in_octal(int nbr, int length);
+void _put_in_hexa(int nbr, int upcs, int length);
+int _printf(const char *format, ...);
 
 #endif

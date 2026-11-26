@@ -3,8 +3,8 @@
 /**
  * _putchar - Prints a single char
  * @c: Character to print
- *
- * Return: void
+ * @length: Variable that stores the number of characters printed,
+ * passed to putchar that increments it when printing
  */
 void _putchar(char c, int *length)
 {
@@ -15,8 +15,8 @@ void _putchar(char c, int *length)
 /**
  * _putstr - Prints a strig
  * @str: String to print
- *
- * Return: void
+ * @length: Variable that stores the number of characters printed,
+ * passed to putchar that increments it when printing
  */
 void _putstr(char *str, int *length)
 {
