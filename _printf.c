@@ -1,6 +1,18 @@
 #include "main.h"
 
 /**
+ * _putchar - Prints a single char
+ * @c: Character to print
+ * @length: Variable that stores the number of characters printed,
+ * passed to putchar that increments it when printing
+ */
+void _putchar(char c, int *length)
+{
+	write(1, &c, 1);
+	length[0] = length[0] + 1;
+}
+
+/**
  * type_check - Checks if given char is one
  * of the ones we are supposed to print
  * @c: Tested character
@@ -76,13 +88,9 @@ int _printf(const char *str, ...)
 	for (i = 0; str[i]; i++)
 	{
 		if (str[i] == '%' && type_check(str[i + 1]))
-		{
-			print_vartype(str[i + 1], args, &length);
-		}
+			print_vartype(str[i++ + 1], args, &length);
 		else
-		{
 			_putchar(str[i], &length);
-		}
 	}
 	va_end(args);
 	return (length);

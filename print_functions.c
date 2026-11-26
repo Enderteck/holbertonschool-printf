@@ -1,6 +1,23 @@
 #include "main.h"
 
 /**
+ * _putstr - Prints a strig
+ * @str: String to print
+ * @length: Variable that stores the number of characters printed,
+ * passed to putchar that increments it when printing
+ */
+void _putstr(char *str, int *length)
+{
+	int i;
+
+	i = 0;
+	while (str[i])
+		i++;
+	write(1, str, i);
+	length[0] = length[0] + i;
+}
+
+/**
  * _putnbr - Prints an int
  * @nbr: Number to print
  * @length: Variable that stores the number of characters printed,
@@ -15,14 +32,14 @@ void _putnbr(int nbr, int *length)
 	}
 	if (nbr < 0)
 	{
-		ft_putchar('-');
+		_putchar('-', length);
 		nbr = -nbr;
 	}
 	if (nbr >= 10)
 	{
-		ft_putnbr(nbr / 10);
+		_putnbr(nbr / 10, length);
 	}
-	ft_putchar((nbr % 10) + '0', length);
+	_putchar((nbr % 10) + '0', length);
 }
 
 /**
@@ -35,9 +52,9 @@ void _put_uint(unsigned int nbr,  int *length)
 {
 	if (nbr >= 10)
 	{
-		ft_putnbr(nbr / 10);
+		_put_uint(nbr / 10, length);
 	}
-	ft_putchar((nbr % 10) + '0', length);
+	_putchar((nbr % 10) + '0', length);
 }
 
 /**
@@ -50,9 +67,9 @@ void _put_in_octal(int nbr, int *length)
 {
 	if (nbr >= 8)
 	{
-		ft_putnbr(nbr / 8);
+		_put_in_octal(nbr / 8, length);
 	}
-	ft_putchar((nbr % 8) + '0', length);
+	_putchar((nbr % 8) + '0', length);
 }
 
 /**
@@ -66,7 +83,10 @@ void _put_in_hexa(int nbr, int upcs, int *length)
 {
 	if (nbr >= 8)
 	{
-		ft_putnbr(nbr / 8);
+		_put_in_hexa(nbr / 8, upcs, length);
 	}
-	ft_putchar((nbr % 8) + '0', length);
+	_putchar((nbr % 8) + '0', length);
 }
+
+
+
