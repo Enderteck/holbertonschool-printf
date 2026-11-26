@@ -12,6 +12,8 @@ Avec l'option pour le débogage:
 
 # Fonctionalitées à implémenter:
 
+Printf doit pouvoir imprimer du texte passé normalement
+
 ## _printf doit renvoyer: 
 
 - [ ] Soit le nombre de caractères qu'elle écrit
