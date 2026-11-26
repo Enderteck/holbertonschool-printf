@@ -14,31 +14,31 @@ int type_check(char c)
 	return (0);
 }
 
-void print_vartype(char type, va_list args)
+void print_vartype(char type, va_list args, int *length)
 {
 	switch (type)
 	{
 		case 'i':
 		case 'd':
-			_putnbr(va_arg(args, int));
+			_putnbr(va_arg(args, int), length);
 			break;
 		case 'c':
-			_putchar((char)va_arg(args, int));
+			_putchar((char)va_arg(args, int), length);
 			break;
 		case 'u':
-			_put_u_nbr((unsigned int)va_arg(args, int));
+			_put_u_nbr((unsigned int)va_arg(args, int), length);
 			break;
 		case 'o':
-			_put_octal(va_arg(args, int));
+			_put_octal(va_arg(args, int), length);
 			break;
 		case 'x':
-			_put_hexa(va_arg(args, int), 0);
+			_put_hexa(va_arg(args, int), 0, length);
 			break;
 		case 'X':
-			_put_hexa(va_arg(args, int), 1);
+			_put_hexa(va_arg(args, int), 1, length);
 			break;
 		case 's':
-			_putstr(va_arg(args, char *));
+			_putstr(va_arg(args, char *), length);
 		default:
 			break;
 	}
@@ -52,42 +52,24 @@ void print_vartype(char type, va_list args)
  */
 int _printf(char *str, ...)
 {
-	int i;
+	int i, length;
 	va_list args;
 
 	if (str == NULL || str[0] == 0)
 		return (-1);
+	length = 0;
 	va_start(args, str);
 	for (i = 0; str[i]; i++)
 	{
 		if (str[i] == '%' && type_check(str[i + 1]))
 		{
-			print_vartype(str[i + 1], args);
+			print_vartype(str[i + 1], args, &length);
 		}
 		else
-			_putchar(str[i])
+		{
+			_putchar(str[i]);
+			length++;
+		}
 	}
 	va_end(args);
 }
-
-// switch (str[i])
-// {
-// case 'c':
-// 	printf("%s%c", sep, va_arg(args, int));
-// 	break;
-// case 'i':
-// 	printf("%s%d", sep, va_arg(args, int));
-// 	break;
-// case 'f':
-// 	printf("%s%f", sep, va_arg(args, double));
-// 	break;
-// case 's':
-// 	s = va_arg(args, char *);
-// 	if (!s)
-// 		s = "(nil)";
-// 	printf("%s%s", sep, s);
-// 	break;
-// default:
-// 	i++;
-// 	continue;
-// }
