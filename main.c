@@ -53,8 +53,8 @@ int main(void)
 	len2 = printf("Tests de trucs: %s%c%c%c%s%%%s%c", "Loading ", '.', '.', '.', " 99", " Please wait", '\n');
 	printf("[Pleins de strings, char et un %%%%] printf length: %d, _printf length: %d\n\n", len2, len);
 
-	len = _printf("%");
-	len2 = printf("%");
+	len = _printf("Lengths differ.Lengths differ.%");
+	len2 = printf("Lengths differ.Lengths differ.%");
 	printf("[%% Test] printf length: %d, _printf length: %d\n\n", len2, len);
 
 	(void)addr;

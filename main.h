@@ -10,6 +10,7 @@ void _putnbr(int nbr, int *length);
 void _put_uint(unsigned int nbr, int *length);
 void _put_in_octal(unsigned int nbr, int *length);
 void _put_in_hexa(unsigned int nbr, int upcs, int *length);
+int is_printable(const char *str);
 int _printf(const char *format, ...);
 
 #endif

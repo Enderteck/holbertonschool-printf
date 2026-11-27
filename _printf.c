@@ -79,6 +79,32 @@ void print_vartype(char type, va_list args, int *length)
 }
 
 /**
+ * is_printable - Checks if the string ends in %0
+ * @str: String to check
+ *
+ * Return: 1 if valid, else 0
+ */
+int is_printable(const char *str)
+{
+	int i, valid;
+
+	valid = 1;
+	i = 0;
+	while (str[i])
+	{
+		if (str[i] == '%')
+		{
+			if (str[i + 1] == 0)
+				valid = 0;
+			else
+				i++;
+		}
+		i++;
+	}
+	return (valid);
+}
+
+/**
  * _printf - Remaking of the printf function
  * @str: Given string to print & replace the % in
  *
@@ -89,7 +115,7 @@ int _printf(const char *str, ...)
 	int i, length;
 	va_list args;
 
-	if (str == NULL || str[0] == 0)
+	if (str == NULL || str[0] == 0 || !is_printable(str))
 		return (-1);
 	length = 0;
 	va_start(args, str);
@@ -99,7 +125,6 @@ int _printf(const char *str, ...)
 			print_vartype(str[++i], args, &length);
 		else
 			_putchar(str[i], &length);
-			
 	}
 	va_end(args);
 	return (length);
