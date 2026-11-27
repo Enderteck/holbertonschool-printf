@@ -55,13 +55,13 @@ void print_vartype(char type, va_list args, int *length)
 			_put_uint((unsigned int)va_arg(args, int), length);
 			break;
 		case 'o':
-			_put_in_octal(va_arg(args, int), length);
+			_put_in_octal((unsigned int)va_arg(args, int), length);
 			break;
 		case 'x':
-			_put_in_hexa(va_arg(args, int), 0, length);
+			_put_in_hexa((unsigned int)va_arg(args, int), 0, length);
 			break;
 		case 'X':
-			_put_in_hexa(va_arg(args, int), 1, length);
+			_put_in_hexa((unsigned int)va_arg(args, int), 1, length);
 			break;
 		case 's':
 			_putstr(va_arg(args, char *), length);

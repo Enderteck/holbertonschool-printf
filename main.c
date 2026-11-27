@@ -24,8 +24,9 @@ int main(void)
 	len2 = printf("Normal printf for u: [%u]\n", ui);
 	printf("[%%u Test] Printf length: %d, _Printf length: %d\n\n", len, len2);
 
-	_printf("Unsigned octal: [%o]\n", ui);
-	printf("Unsigned octal: [%o]\n", ui);
+	len = _printf("Unsigned octal: [%o]\n", ui);
+	len2 = printf("Unsigned octal: [%o]\n", ui);
+	printf("[%%o Test] Printf length: %d, _Printf length: %d\n\n", len, len2);
 
 	_printf("Unsigned hexadecimal: [%x, %X]\n", ui, ui);
 	printf("Unsigned hexadecimal: [%x, %X]\n", ui, ui);

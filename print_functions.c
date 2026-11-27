@@ -63,7 +63,7 @@ void _put_uint(unsigned int nbr,  int *length)
  * @length: Variable that stores the number of characters printed,
  * passed to putchar that increments it when printing
  */
-void _put_in_octal(int nbr, int *length)
+void _put_in_octal(unsigned int nbr, int *length)
 {
 	if (nbr >= 8)
 	{
@@ -79,13 +79,16 @@ void _put_in_octal(int nbr, int *length)
  * @length: Variable that stores the number of characters printed,
  * passed to putchar that increments it when printing
  */
-void _put_in_hexa(int nbr, int upcs, int *length)
+void _put_in_hexa(unsigned int nbr, int upcs, int *length)
 {
-	if (nbr >= 8)
+	char *hex = "0123456789abcdef";
+	if (upcs)
+		hex = "0123456789ABCDEF";
+	if (nbr >= 16)
 	{
-		_put_in_hexa(nbr / 8, upcs, length);
+		_put_in_hexa(nbr / 16, upcs, length);
 	}
-	_putchar((nbr % 8) + '0', length);
+	_putchar(hex[nbr % 16], length);
 }
 
 
