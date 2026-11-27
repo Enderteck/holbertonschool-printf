@@ -33,9 +33,10 @@ void _putnbr(int nbr, int *length)
 {
 	if (nbr == -2147483648)
 	{
-		write(1, "-2147483648", 11);
+		_putstr("-2147483648", length);
 		return;
 	}
+
 	if (nbr < 0)
 	{
 		_putchar('-', length);

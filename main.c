@@ -16,8 +16,8 @@ int main(void)
 
 	ui = (unsigned int)INT_MAX + 1024;
 	addr = (void *)0x7ffe637541f0;
-	len = _printf("My printf for d:     [%d]\n", -762534);
-	len2 = printf("Normal printf for d: [%d]\n", -762534);
+	len = _printf("My printf for d:     [%d]\n", INT_MIN);
+	len2 = printf("Normal printf for d: [%d]\n", INT_MIN);
 	printf("[%%d Test] printf length: %d, _printf length: %d\n\n", len2, len);
 
 	len = _printf("My printf for u:     [%u]\n", ui);

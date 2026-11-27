@@ -4,11 +4,15 @@ Récréation simplifiée de la fonction printf() de la librairie <stdio.h>
 
 # Commande de compilation:
 
-`gcc *.c -Wall -Werror -Wextra -pedantic -std=gnu89 -Wno-format`
+```bash
+gcc *.c -Wall -Werror -Wextra -pedantic -std=gnu89 -Wno-format
+```
 
 Avec l'option pour le débogage:
 
-`gcc *.c -Wall -Werror -Wextra -pedantic -std=gnu89 -Wno-format -g`
+```bash
+gcc *.c -Wall -Werror -Wextra -pedantic -std=gnu89 -Wno-format -g
+```
 
 # Fonctionalitées à implémenter:
 
