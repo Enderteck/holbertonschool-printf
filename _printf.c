@@ -41,7 +41,7 @@ int type_check(char c)
  * @length: Variable that stores the number of characters printed,
  * passed to putchar that increments it when printing
  */
-void print_vartype(char percent, char type, va_list args, int *length)
+void print_vartype(char type, va_list args, int *length)
 {
 	switch (type)
 	{
