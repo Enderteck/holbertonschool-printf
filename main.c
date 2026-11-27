@@ -16,12 +16,12 @@ int main(void)
 
 	ui = (unsigned int)INT_MAX + 1024;
 	addr = (void *)0x7ffe637541f0;
-	len = _printf("My printf %%d: [%d]\n", -762534);
-	len2 = printf("Normal printf %%d: [%d]\n", -762534);
+	len = _printf("My printf for d:     [%d]\n", -762534);
+	len2 = printf("Normal printf for d: [%d]\n", -762534);
 	printf("[%%d Test] Printf length: %d, _Printf length: %d\n\n", len, len2);
 
-	len = _printf("My printf %%u: [%u]\n", ui);
-	len2 = printf("Normal printf %%u: [%u]\n", ui);
+	len = _printf("My printf for u:     [%u]\n", ui);
+	len2 = printf("Normal printf for u: [%u]\n", ui);
 	printf("[%%u Test] Printf length: %d, _Printf length: %d\n\n", len, len2);
 
 	_printf("Unsigned octal: [%o]\n", ui);
@@ -30,12 +30,12 @@ int main(void)
 	_printf("Unsigned hexadecimal: [%x, %X]\n", ui, ui);
 	printf("Unsigned hexadecimal: [%x, %X]\n", ui, ui);
 
-	len = _printf("My printf %%c: [%c]\n", 'H');
-	len2 = printf("Normal printf %%c: [%c]\n", 'H');
+	len = _printf("My printf for c:     [%c]\n", 'H');
+	len2 = printf("Normal printf for c: [%c]\n", 'H');
 	printf("[%%c Test] Printf length: %d, _Printf length: %d\n\n", len, len2);
 
-	len = _printf("My printf %%s: [%s]\n", "I am a string !");
-	len2 = printf("Normal printf %%s: [%s]\n", "I am a string !");
+	len = _printf("My printf for s:     [%s]\n", "I am a string !");
+	len2 = printf("Normal printf for s: [%s]\n", "I am a string !");
 	printf("[%%s Test] Printf length: %d, _Printf length: %d\n\n", len, len2);
 
 	(void)addr;
