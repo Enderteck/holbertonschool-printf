@@ -28,8 +28,9 @@ int main(void)
 	len2 = printf("Unsigned octal: [%o]\n", ui);
 	printf("[%%o Test] Printf length: %d, _Printf length: %d\n\n", len, len2);
 
-	_printf("Unsigned hexadecimal: [%x, %X]\n", ui, ui);
-	printf("Unsigned hexadecimal: [%x, %X]\n", ui, ui);
+	len = _printf("Unsigned hexadecimal: [%x, %X]\n", ui, ui);
+	len2 = printf("Unsigned hexadecimal: [%x, %X]\n", ui, ui);
+	printf("[%%x Test] Printf length: %d, _Printf length: %d\n\n", len, len2);
 
 	len = _printf("My printf for c:     [%c]\n", 'H');
 	len2 = printf("Normal printf for c: [%c]\n", 'H');
@@ -39,10 +40,23 @@ int main(void)
 	len2 = printf("Normal printf for s: [%s]\n", "I am a string !");
 	printf("[%%s Test] Printf length: %d, _Printf length: %d\n\n", len, len2);
 
+	printf("Test d'un char * égal à NULL: %s ((char *)0)\n", (char *)0);
+	_printf("Test d'un char * égal à NULL: %s ((char *)0)\n", (char *)0);
+	printf("[NULL Test] Printf length: %d, _Printf length: %d\n\n", len, len2);
+
+	len = _printf("Test d'un quadruple pourcentage: %%%%\n");
+	len2 = printf("Test d'un quadruple pourcentage: %%%%\n");
+	printf("[%%%%] Printf length: %d, _Printf length: %d\n\n", len, len2);
+
+
+	len = _printf("Tests de trucs: %s%c%c%c%s%%%s%c", "Loading ", '.', '.', '.', " 99", " Please wait", '\n');
+	len2 = printf("Tests de trucs: %s%c%c%c%s%%%s%c", "Loading ", '.', '.', '.', " 99", " Please wait", '\n');
+	printf("[Pleins de strings, char et un %%%%] Printf length: %d, _Printf length: %d\n\n", len, len2);
+
+	_printf("%");
 	(void)addr;
 	return (0);
 }
-
 
 /* Sortie attendue:*/
 /* Let's try to printf a simple sentence.*/

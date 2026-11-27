@@ -10,11 +10,17 @@ void _putstr(char *str, int *length)
 {
 	int i;
 
+	if (!str)
+	{
+		write(1, "(null)", 6);
+		*length += 6;
+		return;
+	}
 	i = 0;
 	while (str[i])
 		i++;
 	write(1, str, i);
-	length[0] = length[0] + i;
+	*length += i;
 }
 
 /**

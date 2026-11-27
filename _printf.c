@@ -9,7 +9,8 @@
 void _putchar(char c, int *length)
 {
 	write(1, &c, 1);
-	(*length)++;
+	if (length)
+		*length += 1;
 }
 
 /**
@@ -24,7 +25,7 @@ int type_check(char c)
 	char *printable_types;
 	int i;
 
-	printable_types = "diuoxXcs";
+	printable_types = "diuoxXcs%";
 	for (i = 0; printable_types[i]; i++)
 	{
 		if (c == printable_types[i])
@@ -40,7 +41,7 @@ int type_check(char c)
  * @length: Variable that stores the number of characters printed,
  * passed to putchar that increments it when printing
  */
-void print_vartype(char type, va_list args, int *length)
+void print_vartype(char percent, char type, va_list args, int *length)
 {
 	switch (type)
 	{
@@ -65,6 +66,10 @@ void print_vartype(char type, va_list args, int *length)
 			break;
 		case 's':
 			_putstr(va_arg(args, char *), length);
+			break;
+		case '%':
+			_putchar('%', length);
+			break;
 		default:
 			break;
 	}
@@ -89,14 +94,9 @@ int _printf(const char *str, ...)
 	{
 		if (str[i] == '%' && type_check(str[i + 1]))
 			print_vartype(str[i++ + 1], args, &length);
-/*      Removes a % if there are two in a row       */
-/*		else if (str[i] == '%' && str[i + 1] == '%')*/
-/*		{*/
-/*			_putchar('%', &length);*/
-/*			i++;*/
-/*		}*/
 		else
 			_putchar(str[i], &length);
+			
 	}
 	va_end(args);
 	return (length);
