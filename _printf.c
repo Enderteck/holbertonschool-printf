@@ -31,6 +31,8 @@ int type_check(char c)
 		if (c == printable_types[i])
 			return (1);
 	}
+	if (c == 0)
+		return (1);
 	return (0);
 }
 
@@ -71,6 +73,7 @@ void print_vartype(char type, va_list args, int *length)
 			_putchar('%', length);
 			break;
 		default:
+			*length = -1;
 			break;
 	}
 }
@@ -93,7 +96,7 @@ int _printf(const char *str, ...)
 	for (i = 0; str[i]; i++)
 	{
 		if (str[i] == '%' && type_check(str[i + 1]))
-			print_vartype(str[i++ + 1], args, &length);
+			print_vartype(str[++i], args, &length);
 		else
 			_putchar(str[i], &length);
 			
