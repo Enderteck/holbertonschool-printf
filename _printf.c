@@ -86,22 +86,22 @@ void print_vartype(char type, va_list args, int *length)
  */
 int is_printable(const char *str)
 {
-	int i, valid;
+	int i;
 
-	valid = 1;
+	if (!str || !*str)
+		return (0);
 	i = 0;
 	while (str[i])
 	{
 		if (str[i] == '%')
 		{
 			if (str[i + 1] == 0)
-				valid = 0;
-			else
-				i++;
+				return (0);
+			i++;
 		}
 		i++;
 	}
-	return (valid);
+	return (1);
 }
 
 /**
@@ -115,7 +115,7 @@ int _printf(const char *str, ...)
 	int i, length;
 	va_list args;
 
-	if (str == NULL || str[0] == 0 || !is_printable(str))
+	if (!is_printable(str))
 		return (-1);
 	length = 0;
 	va_start(args, str);

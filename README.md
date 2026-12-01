@@ -1,6 +1,14 @@
 # Projet holbertonschool-printf
 
-Récréation simplifiée de la fonction printf() de la librairie <stdio.h>
+## Groupe:
+
+Adrien Jouffrey
+
+(Thomas faisait partie du groupe mais a du arréter pour participer à new wave surfers)
+
+## Description:
+
+Recréation simplifiée de la fonction printf() de la librairie <stdio.h>.
 
 # Commande de compilation:
 
@@ -8,52 +16,64 @@ Récréation simplifiée de la fonction printf() de la librairie <stdio.h>
 gcc *.c -Wall -Werror -Wextra -pedantic -std=gnu89 -Wno-format
 ```
 
-Avec l'option pour le débogage:
+Avec l'option `-g` pour le débogage:
 
 ```bash
 gcc *.c -Wall -Werror -Wextra -pedantic -std=gnu89 -Wno-format -g
 ```
 
-# Fonctionalitées à implémenter:
+# La fonction _printf:
 
-Printf doit pouvoir imprimer du texte passé normalement
+## Renvoie:
 
-## _printf doit renvoyer: 
+- [x] Le nombre de caractères qu'elle écrit
+- [x] -1 si ce n'est pas possible
 
-- [ ] Soit le nombre de caractères qu'elle écrit
-- [ ] Soit -1 si ce n'est pas possible
 
-## _printf peut imprimer:
+## Peut imprimer:
 
-- [ ] La string passée sans les %*
-- [ ] Nombres décimaux entiers avec %d & %i
-- [ ] Nombres décimaux entiers naturels avec %u
-- [ ] Nombres octaux avec %o
-- [ ] Nombres hexadécimaux avec %x
-- [ ] Caractères avec %c
-- [ ] Suites de caractères avec %s
+- [x] Les `%` avec `%%`
+- [x] La suite de caractère passée en remplçant les `%?`
+- [x] Les nombres entiers avec `%d` & `%i`
+- [x] Les nombres entiers naturels avec `%u`
+- [x] Les nombres entiers en octal avec `%o`
+- [x] Les nombres entiers en hexadécimal en minuscule avec `%x`
+- [x] Les nombres entiers en hexadécimal en majuscule avec `%X`
+- [x] Les caractères avec `%c`
+- [x] Les suites de caractères avec `%s`
 
-## Fonctions:
+## Descriptions des fonctions du programme:
 
-- [x] void _putchar(char c): <br> Permet d'imprimer les char.
-- [x] void _putstr(char *str): <br> Permet d'imprimer les Strings (char *)
-- [x] void _putnbr(int nbr): <br> Permet d'imprimer les int.
-- [x] void _put_u_nbr(int nbr): <br> Permet d'imprimer les unsigned int.
-- [ ] void _put_octal(int nbr): <br> Permet d'imprimer les int en format octal.
-- [ ] void _put_hexa(int nbr): <br> Permet d'imprimer les int en format hexadécimal.
-- [ ] int _printf(char *str, ...): <br> Fonction principale qui apelle toutes les autres.
+- [x] **void _putchar(char c, int *length)**:
+<br> Permet d'imprimer les caractères (`%c`).
+- [x] **void _putstr(char *str, int *length)**:
+<br> Permet d'imprimer les suites de caractères (`%s`).
+- [x] **void _putnbr(int nbr, int *length)**:
+<br> Permet d'imprimer les nombres entiers (`%i` & `%d`).
+- [x] **void _put_uint(unsigned int nbr, int *length)**: 
+<br> Permet d'imprimer les nombres entiers non signés (`%u`).
+- [x] **void _put_in_octal(unsigned int nbr, int *length)**:
+<br> Permet d'imprimer les nombres entiers sans signes en format octal (`%o`).
+- [x] **void _put_in_hexa(unsigned int nbr, int upcs, int *length)**:
+<br> Permet d'imprimer les nombres entiers sans signes en format hexadécimal.
+- [x] **int is_printable(const char *str)**:
+<br> Vérifie que la suite de caractère envoiyée peut être imprimée, en renvoyant 1 quand c'est le cas et 0 dans l'autre.
+- [x] **int _printf(char *str, ...)**:
+<br> Fonction principale appelée pour afficher du texte, elle apelle toutes les autres.
 
 # Organisation des fichiers:
 
 ## _printf.c:
 
-Fichier principal de la fonction & des fonction importantes
+Fichier principal de logique.
+C'est lui qui contient la fonction `_printf`, la fonction de vérification de la suite de caractères passée à `_printf`, et la logique de choix de la fonction utilisée pour imprimer chaque type de variable.
+Il contient aussi la fonction d'impression la plus utilisée, `_putchar`, capable d'imprimer un caractère.
 
-## print_fts:
+## print_functions.c:
 
-Fonctions de base permettant d'imprimer du texte avec write (putchar & putstr)
+Fonctions qui permettent l'impresion de chaque type de variable.
+C'est donc celles: pour imprimer les suites de caractères et imprimer en texte les entiers sans signes, et les nombres entiers, en décimale, octale ou hexadécimal.
 
-## print_vartypes:
+## main.c:
 
-Fonctions qui permettent l'impresion de chaque type de variable
-
+Fonction de test appelant printf & _printf pour comparer ce qu'elles écrivent et renvoient.
