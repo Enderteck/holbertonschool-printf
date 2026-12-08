@@ -40,7 +40,7 @@ int type_check(char c)
 }
 
 /**
- * print_vartype - Chooses the ight function to print a given var
+ * print_vartype - Calls the right function to print a given var
  * @type: Letter that indicates what variable type to print
  * @args: Printf arguments to print
  * @length: Variable that stores the number of characters printed,
@@ -58,16 +58,16 @@ void print_vartype(char type, va_list args, int *length)
 			_put_char((char)va_arg(args, int), length);
 			break;
 		case 'u':
-			_put_u_int((unsigned int)va_arg(args, int), length);
+			_put_u_int((unsigned int)va_arg(args, unsigned int), length);
 			break;
 		case 'o':
-			_put_u_int_octal((unsigned int)va_arg(args, int), length);
+			_put_u_int_octal((unsigned int)va_arg(args, unsigned int), length);
 			break;
 		case 'x':
-			_put_u_int_hexa((unsigned int)va_arg(args, int), 0, length);
+			_put_u_int_hexa((unsigned int)va_arg(args, unsigned int), 0, length);
 			break;
 		case 'X':
-			_put_u_int_hexa((unsigned int)va_arg(args, int), 1, length);
+			_put_u_int_hexa((unsigned int)va_arg(args, unsigned int), 1, length);
 			break;
 		case 's':
 			_put_str(va_arg(args, char *), length);

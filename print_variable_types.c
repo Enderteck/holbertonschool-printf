@@ -65,7 +65,7 @@ void _put_u_int(unsigned int nbr,  int *length)
 }
 
 /**
- * _put_u_int_octal - Prints an int in octal
+ * _put_u_int_octal - Prints an unsiged int in octal
  * @nbr: Number to print
  * @length: Variable that stores the number of characters printed,
  * passed to putchar that increments it when printing
@@ -80,20 +80,20 @@ void _put_u_int_octal(unsigned int nbr, int *length)
 }
 
 /**
- * _put_u_int_hexa - Prints an int in hexadecimal
+ * _put_u_int_hexa - Prints an unsigned int in hexadecimal
  * @nbr: Number to print
- * @upcs: Wether to print the hexadecimal letters in uppercase or not
+ * @uprcase: Wether to print the hexadecimal letters in uppercase or not
  * @length: Variable that stores the number of characters printed,
  * passed to putchar that increments it when printing
  */
-void _put_u_int_hexa(unsigned int nbr, int upcs, int *length)
+void _put_u_int_hexa(unsigned int nbr, int uprcase, int *length)
 {
 	char *hex = "0123456789abcdef";
-	if (upcs)
+	if (uprcase)
 		hex = "0123456789ABCDEF";
 	if (nbr >= 16)
 	{
-		_put_u_int_hexa(nbr / 16, upcs, length);
+		_put_u_int_hexa(nbr / 16, uprcase, length);
 	}
 	_put_char(hex[nbr % 16], length);
 }

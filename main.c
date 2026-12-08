@@ -12,10 +12,8 @@ int main(void)
 	int len;
 	int len2;
 	unsigned int ui;
-	void *addr;
 
 	ui = (unsigned int)INT_MAX + 1024;
-	addr = (void *)0x7ffe637541f0;
 	len = _printf("My printf for d:     [%d]\n", INT_MIN);
 	len2 = printf("Normal printf for d: [%d]\n", INT_MIN);
 	printf("[%%d Test] printf length: %d, _printf length: %d\n\n", len2, len);
@@ -57,6 +55,5 @@ int main(void)
 	len2 = printf("Lengths differ.Lengths differ.%");
 	printf("[%% Test] printf length: %d, _printf length: %d\n\n", len2, len);
 
-	(void)addr;
 	return (0);
 }

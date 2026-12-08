@@ -81,8 +81,8 @@ _printf("Nombre: %d", 20);
 <br> Permet d'imprimer les nombres entiers non signés (`%u`).
 - [x] **void _put_u_int_octal(unsigned int nbr, int *length)**:
 <br> Permet d'imprimer les nombres entiers sans signes en format octal (`%o`).
-- [x] **void _put_u_int_hexa(unsigned int nbr, int upcs, int *length)**:
-<br> Permet d'imprimer les nombres entiers sans signes en format hexadécimal.
+- [x] **void _put_u_int_hexa(unsigned int nbr, int uprcase, int *length)**:
+<br> Permet d'imprimer les nombres entiers sans signes en format hexadécimal. Recoit 0 dans `uprcase` pour les minuscules et 1 pour les majuscules
 
 # Organisation des fichiers:
 
