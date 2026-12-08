@@ -13,6 +13,7 @@ Recréation simplifiée de la fonction printf() de la librairie <stdio.h>.
 | OS | Architecture | Version Gcc | Standard C | Norme |
 | :-----: | :-: | :-----: | :---: | :-: |
 | Fedora Linux 45 Workstation| x86_64 | 16.2.1 20261029 (Red Hat 16.2.1-3) | C89 | Betty |
+
 Voir [les options de compilation](#compilation-flags).
 
 ## Commande de compilation:{#compilation-flags}
