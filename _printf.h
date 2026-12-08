@@ -4,12 +4,12 @@
 #include <unistd.h>
 #include <stdlib.h>
 
-void _putchar(char c, int *length);
-void _putstr(char *str, int *length);
-void _putnbr(int nbr, int *length);
-void _put_uint(unsigned int nbr, int *length);
-void _put_in_octal(unsigned int nbr, int *length);
-void _put_in_hexa(unsigned int nbr, int upcs, int *length);
+void _put_char(char c, int *length);
+void _put_str(char *str, int *length);
+void _put_int(int nbr, int *length);
+void _put_u_int(unsigned int nbr, int *length);
+void _put_u_int_octal(unsigned int nbr, int *length);
+void _put_u_int_hexa(unsigned int nbr, int upcs, int *length);
 int is_printable(const char *str);
 int _printf(const char *format, ...);
 

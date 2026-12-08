@@ -1,21 +1,24 @@
 #include "_printf.h"
 
 /**
- * _putchar - Prints a single char
+ * _put_char - Prints a single char & increment length when it does
  * @c: Character to print
  * @length: Variable that stores the number of characters printed,
  * passed to putchar that increments it when printing
  */
-void _putchar(char c, int *length)
+void _put_char(char c, int *length)
 {
-	write(1, &c, 1);
-	if (length)
-		*length += 1;
+	if (c)
+	{
+		write(1, &c, 1);
+		if (length)
+			*length += 1;
+	}
 }
 
 /**
- * type_check - Checks if given char is one
- * of the ones we are supposed to print
+ * type_check - Checks if given char is one of the variable types
+ * this function should be able to print
  * @c: Tested character
  *
  * Return: 1 if vartype specifier is recognized, 0 if not
@@ -49,28 +52,28 @@ void print_vartype(char type, va_list args, int *length)
 	{
 		case 'i':
 		case 'd':
-			_putnbr(va_arg(args, int), length);
+			_put_int(va_arg(args, int), length);
 			break;
 		case 'c':
-			_putchar((char)va_arg(args, int), length);
+			_put_char((char)va_arg(args, int), length);
 			break;
 		case 'u':
-			_put_uint((unsigned int)va_arg(args, int), length);
+			_put_u_int((unsigned int)va_arg(args, int), length);
 			break;
 		case 'o':
-			_put_in_octal((unsigned int)va_arg(args, int), length);
+			_put_u_int_octal((unsigned int)va_arg(args, int), length);
 			break;
 		case 'x':
-			_put_in_hexa((unsigned int)va_arg(args, int), 0, length);
+			_put_u_int_hexa((unsigned int)va_arg(args, int), 0, length);
 			break;
 		case 'X':
-			_put_in_hexa((unsigned int)va_arg(args, int), 1, length);
+			_put_u_int_hexa((unsigned int)va_arg(args, int), 1, length);
 			break;
 		case 's':
-			_putstr(va_arg(args, char *), length);
+			_put_str(va_arg(args, char *), length);
 			break;
 		case '%':
-			_putchar('%', length);
+			_put_char('%', length);
 			break;
 		default:
 			*length = -1;
@@ -79,33 +82,37 @@ void print_vartype(char type, va_list args, int *length)
 }
 
 /**
- * is_printable - Checks if the string ends in %0
+ * is_printable - Checks if the passed string is able to be printed
  * @str: String to check
  *
- * Return: 1 if valid, else 0
+ * Return: 1 if it is valid, else 0
  */
 int is_printable(const char *str)
 {
-	int i;
+	int i, valid;
 
-	if (!str || !*str)
+	valid = 1;
+	if (!str)
 		return (0);
+
 	i = 0;
 	while (str[i])
 	{
 		if (str[i] == '%')
 		{
 			if (str[i + 1] == 0)
-				return (0);
+				valid = 0;
 			i++;
 		}
+		else if (str[i] < 1)
+			valid = 0;
 		i++;
 	}
-	return (1);
+	return (valid);
 }
 
 /**
- * _printf - Remaking of the printf function
+ * _printf - Main printf function, calls all the others functions
  * @str: Given string to print & replace the % in
  *
  * Return: Number of characters printed or -1 if error
@@ -121,10 +128,10 @@ int _printf(const char *str, ...)
 	va_start(args, str);
 	for (i = 0; str[i]; i++)
 	{
-		if (str[i] == '%' && type_check(str[i + 1]))
-			print_vartype(str[++i], args, &length);
+		if (str[i] == '%' && type_check(str[++i]))
+			print_vartype(str[i], args, &length);
 		else
-			_putchar(str[i], &length);
+			_put_char(str[i], &length);
 	}
 	va_end(args);
 	return (length);

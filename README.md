@@ -15,9 +15,11 @@ Recréation simplifiée de la fonction printf() de la librairie <stdio.h>.
 | OS | Version Gcc | Standard C | Norme |
 | :-----: | :-----: | :-: | :-: |
 | Fedora Linux 45 Workstation| 16.2.1 20261029 (Red Hat 16.2.1-3) | C89 | Betty |
-Voir [les options de compilation](#compilation-flags)
+Voir [les options de compilation](#compilation-flags).
 
 ## Commande de compilation:{#compilation-flags}
+
+Copilation normale:
 
 ```bash
 gcc *.c -Wall -Werror -Wextra -pedantic -std=gnu89 -Wno-format
@@ -65,22 +67,22 @@ _printf("Nombre: %d", 20);
 
 ## Descriptions des fonctions du programme:
 
-- [x] **void _putchar(char c, int *length)**:
-<br> Permet d'imprimer les caractères (`%c`).
-- [x] **void _putstr(char *str, int *length)**:
-<br> Permet d'imprimer les suites de caractères (`%s`).
-- [x] **void _putnbr(int nbr, int *length)**:
-<br> Permet d'imprimer les nombres entiers (`%i` & `%d`).
-- [x] **void _put_uint(unsigned int nbr, int *length)**: 
-<br> Permet d'imprimer les nombres entiers non signés (`%u`).
-- [x] **void _put_in_octal(unsigned int nbr, int *length)**:
-<br> Permet d'imprimer les nombres entiers sans signes en format octal (`%o`).
-- [x] **void _put_in_hexa(unsigned int nbr, int upcs, int *length)**:
-<br> Permet d'imprimer les nombres entiers sans signes en format hexadécimal.
-- [x] **int is_printable(const char *str)**:
-<br> Vérifie que la suite de caractère envoiyée peut être imprimée, en renvoyant 1 quand c'est le cas et 0 dans l'autre.
 - [x] **int _printf(char *str, ...)**:
 <br> Fonction principale appelée pour afficher du texte, elle apelle toutes les autres.
+- [x] **int is_printable(const char *str)**:
+<br> Vérifie que la suite de caractère envoiyée peut être imprimée, en renvoyant 1 quand c'est le cas et 0 dans l'autre.
+- [x] **void _put_char(char c, int *length)**:
+<br> Permet d'imprimer les caractères (`%c`).
+- [x] **void _put_str(char *str, int *length)**:
+<br> Permet d'imprimer les suites de caractères (`%s`).
+- [x] **void _put_int(int nbr, int *length)**:
+<br> Permet d'imprimer les nombres entiers (`%i` & `%d`).
+- [x] **void _put_u_int(unsigned int nbr, int *length)**: 
+<br> Permet d'imprimer les nombres entiers non signés (`%u`).
+- [x] **void _put_u_int_octal(unsigned int nbr, int *length)**:
+<br> Permet d'imprimer les nombres entiers sans signes en format octal (`%o`).
+- [x] **void _put_u_int_hexa(unsigned int nbr, int upcs, int *length)**:
+<br> Permet d'imprimer les nombres entiers sans signes en format hexadécimal.
 
 # Organisation des fichiers:
 

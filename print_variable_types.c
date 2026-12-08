@@ -1,12 +1,12 @@
 #include "_printf.h"
 
 /**
- * _putstr - Prints a strig
+ * _put_str - Prints a passed string
  * @str: String to print
  * @length: Variable that stores the number of characters printed,
  * passed to putchar that increments it when printing
  */
-void _putstr(char *str, int *length)
+void _put_str(char *str, int *length)
 {
 	int i;
 
@@ -24,78 +24,78 @@ void _putstr(char *str, int *length)
 }
 
 /**
- * _putnbr - Prints an int
+ * _put_int - Prints an int
  * @nbr: Number to print
  * @length: Variable that stores the number of characters printed,
  * passed to putchar that increments it when printing
  */
-void _putnbr(int nbr, int *length)
+void _put_int(int nbr, int *length)
 {
 	if (nbr == -2147483648)
 	{
-		_putstr("-2147483648", length);
+		_put_str("-2147483648", length);
 		return;
 	}
 
 	if (nbr < 0)
 	{
-		_putchar('-', length);
+		_put_char('-', length);
 		nbr = -nbr;
 	}
 	if (nbr >= 10)
 	{
-		_putnbr(nbr / 10, length);
+		_put_int(nbr / 10, length);
 	}
-	_putchar((nbr % 10) + '0', length);
+	_put_char((nbr % 10) + '0', length);
 }
 
 /**
- * _put_uint - Prints an unsigned int
+ * _put_u_int - Prints an unsigned int
  * @nbr: Number to print
  * @length: Variable that stores the number of characters printed,
  * passed to putchar that increments it when printing
  */
-void _put_uint(unsigned int nbr,  int *length)
+void _put_u_int(unsigned int nbr,  int *length)
 {
 	if (nbr >= 10)
 	{
-		_put_uint(nbr / 10, length);
+		_put_u_int(nbr / 10, length);
 	}
-	_putchar((nbr % 10) + '0', length);
+	_put_char((nbr % 10) + '0', length);
 }
 
 /**
- * _put_in_octal - Prints an int in octal
+ * _put_u_int_octal - Prints an int in octal
  * @nbr: Number to print
  * @length: Variable that stores the number of characters printed,
  * passed to putchar that increments it when printing
  */
-void _put_in_octal(unsigned int nbr, int *length)
+void _put_u_int_octal(unsigned int nbr, int *length)
 {
 	if (nbr >= 8)
 	{
-		_put_in_octal(nbr / 8, length);
+		_put_u_int_octal(nbr / 8, length);
 	}
-	_putchar((nbr % 8) + '0', length);
+	_put_char((nbr % 8) + '0', length);
 }
 
 /**
- * _put_in_hexa - Prints an int in hexadecimal
+ * _put_u_int_hexa - Prints an int in hexadecimal
  * @nbr: Number to print
  * @upcs: Wether to print the hexadecimal letters in uppercase or not
  * @length: Variable that stores the number of characters printed,
  * passed to putchar that increments it when printing
  */
-void _put_in_hexa(unsigned int nbr, int upcs, int *length)
+void _put_u_int_hexa(unsigned int nbr, int upcs, int *length)
 {
 	char *hex = "0123456789abcdef";
 	if (upcs)
 		hex = "0123456789ABCDEF";
 	if (nbr >= 16)
 	{
-		_put_in_hexa(nbr / 16, upcs, length);
+		_put_u_int_hexa(nbr / 16, upcs, length);
 	}
-	_putchar(hex[nbr % 16], length);
+	_put_char(hex[nbr % 16], length);
 }
 
 
