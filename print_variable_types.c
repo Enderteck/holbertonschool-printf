@@ -13,14 +13,16 @@ void _put_str(char *str, int *length)
 	if (!str)
 	{
 		write(1, "(null)", 6);
-		*length += 6;
+		if (length)
+			*length += 6;
 		return;
 	}
 	i = 0;
 	while (str[i])
 		i++;
 	write(1, str, i);
-	*length += i;
+	if (length)
+		*length += i;
 }
 
 /**
@@ -89,6 +91,7 @@ void _put_u_int_octal(unsigned int nbr, int *length)
 void _put_u_int_hexa(unsigned int nbr, int uprcase, int *length)
 {
 	char *hex = "0123456789abcdef";
+
 	if (uprcase)
 		hex = "0123456789ABCDEF";
 	if (nbr >= 16)

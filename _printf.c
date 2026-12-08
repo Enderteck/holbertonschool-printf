@@ -76,7 +76,8 @@ void print_vartype(char type, va_list args, int *length)
 			_put_char('%', length);
 			break;
 		default:
-			*length = -1;
+			if (length)
+				*length = -1;
 			break;
 	}
 }
