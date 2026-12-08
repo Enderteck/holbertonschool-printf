@@ -1,20 +1,18 @@
 # Projet holbertonschool-printf
 
-### Groupe:
+### Auteur:
 
-Adrien Jouffrey
-
-(Thomas faisait partie du groupe mais a du arréter pour participer à new wave surfers)
+Adrien Jouffrey (<jouffrey.adrien@gmail.com>)
 
 ## Description:
 
 Recréation simplifiée de la fonction printf() de la librairie <stdio.h>.
 
-## Environement testé:
+## Environement de développement testé:
 
-| OS | Version Gcc | Standard C | Norme |
-| :-----: | :-----: | :-: | :-: |
-| Fedora Linux 45 Workstation| 16.2.1 20261029 (Red Hat 16.2.1-3) | C89 | Betty |
+| OS | Architecture | Version Gcc | Standard C | Norme |
+| :-----: | :-: | :-----: | :---: | :-: |
+| Fedora Linux 45 Workstation| x86_64 | 16.2.1 20261029 (Red Hat 16.2.1-3) | C89 | Betty |
 Voir [les options de compilation](#compilation-flags).
 
 ## Commande de compilation:{#compilation-flags}
@@ -46,24 +44,9 @@ _printf("Nombre: %d", 20);
 
 > Output: Nombre: 20
 
-# Spécifications de la fonction _printf:
+## Schéma d'execution simplifiée:
 
-## Peut imprimer:{#formats}
-
-- [x] Les `%` avec `%%`
-- [x] La suite de caractère passée en remplçant les `%?`
-- [x] Les nombres entiers avec `%d` & `%i`
-- [x] Les nombres entiers naturels avec `%u`
-- [x] Les nombres entiers en octal avec `%o`
-- [x] Les nombres entiers en hexadécimal en minuscule avec `%x`
-- [x] Les nombres entiers en hexadécimal en majuscule avec `%X`
-- [x] Les caractères avec `%c`
-- [x] Les suites de caractères avec `%s`
-
-## Renvoie:
-
-- [x] Le nombre de caractères qu'elle écrit
-- [x] -1 si ce n'est pas possible
+![Execution flowchart](https://github.com/Enderteck/correction-printf/blob/main/Sch%C3%A9ma.jpg)
 
 ## Descriptions des fonctions du programme:
 
@@ -83,6 +66,29 @@ _printf("Nombre: %d", 20);
 <br> Permet d'imprimer les nombres entiers sans signes en format octal (`%o`).
 - [x] **void _put_u_int_hexa(unsigned int nbr, int uprcase, int *length)**:
 <br> Permet d'imprimer les nombres entiers sans signes en format hexadécimal. Recoit 0 dans `uprcase` pour les minuscules et 1 pour les majuscules
+
+# Spécifications de la fonction _printf:
+
+## Peut imprimer:{#formats}
+
+- [x] Les `%` avec `%%`
+- [x] La suite de caractère passée en remplçant les `%?`
+- [x] Les nombres entiers avec `%d` & `%i`
+- [x] Les nombres entiers naturels avec `%u`
+- [x] Les nombres entiers en octal avec `%o`
+- [x] Les nombres entiers en hexadécimal en minuscule avec `%x`
+- [x] Les nombres entiers en hexadécimal en majuscule avec `%X`
+- [x] Les caractères avec `%c`
+- [x] Les suites de caractères avec `%s`
+
+## Renvoie:
+
+- [x] Le nombre de caractères qu'elle écrit
+- [x] -1 si ce n'est pas possible
+
+## Gestion de la mémoire et limitations:
+
+Le programme ne fait pas d'allocations sur la Heap (Tas). Il n'y a donc pas de fuites de mémoires possibles.
 
 # Organisation des fichiers:
 
