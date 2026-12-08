@@ -102,7 +102,7 @@ Il contient aussi la fonction d'impression la plus utilisée, `_putchar`, capabl
 ## print_functions.c:
 
 Fonctions qui permettent l'impresion de chaque type de variable.
-C'est donc celles: pour imprimer les suites de caractères et imprimer en texte les entiers sans signes, et les nombres entiers, en décimale, octale ou hexadécimal.
+Il contient donc les fonctions pour imprimer les suites de caractères, les entiers, et les entiers sans signes, en décimal, octal ou hexadécimal.
 
 ## main.c:
 
