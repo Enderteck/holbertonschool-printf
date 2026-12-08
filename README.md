@@ -1,6 +1,6 @@
 # Projet holbertonschool-printf
 
-## Groupe:
+### Groupe:
 
 Adrien Jouffrey
 
@@ -10,7 +10,14 @@ Adrien Jouffrey
 
 Recréation simplifiée de la fonction printf() de la librairie <stdio.h>.
 
-# Commande de compilation:
+## Environement testé:
+
+| OS | Version Gcc | Standard C | Norme |
+| :-----: | :-----: | :-: | :-: |
+| Fedora Linux 45 Workstation| 16.2.1 20261029 (Red Hat 16.2.1-3) | C89 | Betty |
+Voir [les options de compilation](#compilation-flags)
+
+## Commande de compilation:{#compilation-flags}
 
 ```bash
 gcc *.c -Wall -Werror -Wextra -pedantic -std=gnu89 -Wno-format
@@ -22,15 +29,24 @@ Avec l'option `-g` pour le débogage:
 gcc *.c -Wall -Werror -Wextra -pedantic -std=gnu89 -Wno-format -g
 ```
 
-# La fonction _printf:
+## Utilisation:
 
-## Renvoie:
+S'utilise exactement comme `printf`, mais est appellée avec `_printf`. Ne peut pas imprimer tout ce que peut printf. Voir
+[ceci](#formats) pour les formats supportés.
 
-- [x] Le nombre de caractères qu'elle écrit
-- [x] -1 si ce n'est pas possible
+Exemples d'utilisation:
 
+```c
+int a = 20;
+ 
+_printf("Nombre: %d", 20);
+```
 
-## Peut imprimer:
+> Output: Nombre: 20
+
+# Spécifications de la fonction _printf:
+
+## Peut imprimer:{#formats}
 
 - [x] Les `%` avec `%%`
 - [x] La suite de caractère passée en remplçant les `%?`
@@ -41,6 +57,11 @@ gcc *.c -Wall -Werror -Wextra -pedantic -std=gnu89 -Wno-format -g
 - [x] Les nombres entiers en hexadécimal en majuscule avec `%X`
 - [x] Les caractères avec `%c`
 - [x] Les suites de caractères avec `%s`
+
+## Renvoie:
+
+- [x] Le nombre de caractères qu'elle écrit
+- [x] -1 si ce n'est pas possible
 
 ## Descriptions des fonctions du programme:
 
