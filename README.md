@@ -24,10 +24,24 @@ Copilation normale:
 gcc *.c -Wall -Werror -Wextra -pedantic -std=gnu89 -Wno-format
 ```
 
-Avec l'option `-g` pour le débogage:
+Pour le débogage rapide, un Makefile existe dans .test:
 
 ```bash
-gcc *.c -Wall -Werror -Wextra -pedantic -std=gnu89 -Wno-format -g
+cd .test/
+make
+```
+
+Puis:
+```
+./_printftest
+```
+Ou:
+```
+gdb ./_printftest
+```
+Ou encore:
+```
+valgrind --leak-check=full --track-origins=yes --trace-malloc=yes ./_printftest
 ```
 
 ## Utilisation:
