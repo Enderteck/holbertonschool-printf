@@ -36,6 +36,9 @@ int _put_str(char *buffer, int *index, char *str, int size)
  * @buffer: Buffer to add digits to
  * @index: Variable that stores the number of characters printed,
  * passed to putchar that increments it when printing
+ * @nbr: Number to add to buffer
+ *
+ * Return: -1 on error, else other
  */
 int _put_int(char *buffer, int *index, int nbr)
 {
@@ -66,10 +69,16 @@ int _put_int(char *buffer, int *index, int nbr)
 }
 
 /**
- * _put_u_int - Prints an unsigned int
- * @nbr: Number to print
- * @length: Variable that stores the number of characters printed,
+ * _put_u_int - Sends each digit of an unsigned int to be added to the buffer,
+ * based on the numeral system specified, one by one
+ *
+ * @buffer: Buffer to add the digits or letters to
+ * @index: Variable that stores the number of characters printed,
  * passed to putchar that increments it when printing
+ * @nbr: Number to print
+ * @base: Base to represent the numbers in
+ *
+ * Return: -1 on error, else other
  */
 int _put_u_int(char *buffer, int *index, unsigned int nbr, unsigned int base)
 {
@@ -91,5 +100,6 @@ int _put_u_int(char *buffer, int *index, unsigned int nbr, unsigned int base)
 		if (i == -1)
 			return (-1);
 	}
-	return (_put_str(buffer, index, char_set + nbr % ((base > 16) ? 16 : base), 1));
+	return (_put_str(buffer, index,
+	char_set + nbr % ((base > 16) ? 16 : base), 1));
 }
