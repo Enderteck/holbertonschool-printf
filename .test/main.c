@@ -3,7 +3,10 @@
 #include "_printf.h"
 
 /**
- * main - Testing function
+ * main - Testing function to check functionality parity
+ * 
+ * @len: Number of characters printed, returned by printf
+ * @len2: Number of characters printed, returned by _printf
  *
  * Return: Always 0
  */
@@ -12,6 +15,10 @@ int main(void)
 	int len;
 	int len2;
 	unsigned int ui;
+
+	len = _printf("Text !\n");
+	len2 = printf("Text !\n");
+	printf("[Normal string Test] printf length: %d, _printf length: %d\n\n", len2, len);
 
 	ui = (unsigned int)INT_MAX + 1024;
 	len = _printf("My printf for d:     [%d]\n", INT_MIN);
@@ -38,8 +45,8 @@ int main(void)
 	len2 = printf("Normal printf for s: [%s]\n", "I am a string !");
 	printf("[%%s Test] printf length: %d, _printf length: %d\n\n", len2, len);
 
-	printf("Test d'un char * égal à NULL: %s ((char *)0)\n", (char *)0);
-	_printf("Test d'un char * égal à NULL: %s ((char *)0)\n", (char *)0);
+	len = _printf("Test d'un char * égal à NULL: %s ((char *)0)\n", (char *)0);
+	len2 = printf("Test d'un char * égal à NULL: %s ((char *)0)\n", (char *)0);
 	printf("[NULL Test] printf length: %d, _printf length: %d\n\n", len2, len);
 
 	len = _printf("Test d'un quadruple pourcentage: %%%%\n");

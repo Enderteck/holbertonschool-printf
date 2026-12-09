@@ -3,15 +3,14 @@
 #include <stdarg.h>
 #include <unistd.h>
 #include <stdlib.h>
+#include <string.h>
 
-void _put_char(char c, int *length);
-void _put_str(char *str, int *length);
-void _put_int(int nbr, int *length);
-void _put_u_int(unsigned int nbr, int *length);
-void _put_u_int_octal(unsigned int nbr, int *length);
-void _put_u_int_hexa(unsigned int nbr, int uprcase, int *length);
-void print_vartype(char type, va_list args, int *length);
-int is_printable(const char *str);
+int print_buffer(char *buffer, int *index);
+int _put_str(char *buffer, int *index, char *str, int size);
+int _put_int(char *buffer, int *index, int nbr);
+int _put_u_int(char *buffer, int *index, unsigned int nbr, unsigned int base);
+int vartype_cases(char *buffer, int *index, const char *format, va_list args);
+int fill_buffer(char *buffer, int *index, const char *str, va_list args);
 int _printf(const char *format, ...);
 
 #endif

@@ -1,139 +1,139 @@
 #include "_printf.h"
 
 /**
- * _put_char - Prints a single char & increment length when it does
- * @c: Character to print
- * @length: Variable that stores the number of characters printed,
- * passed to putchar that increments it when printing
- */
-void _put_char(char c, int *length)
-{
-	if (c)
-	{
-		write(1, &c, 1);
-		if (length)
-			*length += 1;
-	}
-}
-
-/**
- * type_check - Checks if given char is one of the variable types
- * this function should be able to print
- * @c: Tested character
+ * print_buffer - Prints the final buffer
  *
- * Return: 1 if vartype specifier is recognized, 0 if not
+ * @buffer: Buffer to print
+ * @index: Index of the last added character,
+ * where to stop printing
+ *
+ * Return: Number of characters printed
  */
-int type_check(char c)
+int print_buffer(char *buffer, int *index)
 {
-	char *printable_types;
-	int i;
+	int len;
 
-	printable_types = "diuoxXcs%";
-	for (i = 0; printable_types[i]; i++)
-	{
-		if (c == printable_types[i])
-			return (1);
-	}
-	if (c == 0)
-		return (1);
-	return (0);
+	if (!buffer)
+		return (-1);
+
+	len = write(1, buffer, *index);
+	return (len);
 }
 
 /**
- * print_vartype - Calls the right function to print a given var
- * @type: Letter that indicates what variable type to print
- * @args: Printf arguments to print
- * @length: Variable that stores the number of characters printed,
- * passed to putchar that increments it when printing
+ * vartype_cases - Writes the conversion, matching the given format
+ *
+ * @buffer: Buffer to write conversion in
+ * @index: Current position in the buffer
+ * @format: Pointer to the format specifier character after '%'
+ * @args: Variadic argument list passed from _printf
+ *
+ * Return: -1 on error, else something else
  */
-void print_vartype(char type, va_list args, int *length)
+int vartype_cases(char *buffer, int *index, const char *format, va_list args)
 {
-	switch (type)
+	char *string, c[2] = {0, 0};
+
+	switch (format[1])
 	{
 		case 'i':
 		case 'd':
-			_put_int(va_arg(args, int), length);
-			break;
-		case 'c':
-			_put_char((char)va_arg(args, int), length);
-			break;
-		case 'u':
-			_put_u_int((unsigned int)va_arg(args, unsigned int), length);
-			break;
-		case 'o':
-			_put_u_int_octal((unsigned int)va_arg(args, unsigned int), length);
-			break;
-		case 'x':
-			_put_u_int_hexa((unsigned int)va_arg(args, unsigned int), 0, length);
-			break;
+			return (_put_int(buffer, index, va_arg(args, int)));
 		case 'X':
-			_put_u_int_hexa((unsigned int)va_arg(args, unsigned int), 1, length);
-			break;
+			return (_put_u_int(buffer, index,
+				(unsigned int)va_arg(args, unsigned int), 17));
+		case 'x':
+			return (_put_u_int(buffer, index,
+				(unsigned int)va_arg(args, unsigned int), 16));
+		case 'u':
+			return (_put_u_int(buffer, index,
+				(unsigned int)va_arg(args, unsigned int), 10));
+		case 'o':
+			return (_put_u_int(buffer, index,
+				(unsigned int)va_arg(args, unsigned int), 8));
 		case 's':
-			_put_str(va_arg(args, char *), length);
-			break;
+			string = va_arg(args, char *);
+			if (!string)
+				string = "(null)";
+			return (_put_str(buffer, index, string, strlen(string)));
+		case 'c':
+			c[0] = (char)va_arg(args, int);
+			return (_put_str(buffer, index, c, 1));
 		case '%':
-			_put_char('%', length);
-			break;
+			return (_put_str(buffer, index, "%", 1));
+		case 0:
+			return (-1);
 		default:
-			if (length)
-				*length = -1;
-			break;
+			return (_put_str(buffer, index, ((char *)format), 2));
 	}
 }
 
 /**
- * is_printable - Checks if the passed string is able to be printed
- * @str: String to check
+ * fill_buffer - Calls the right function to write in the buffer,
+ * using the right functions to convert variable types
  *
- * Return: 1 if it is valid, else 0
+ * @buffer: Address of the buffer to write in
+ * @index: Index of character to print, serves a size count
+ * @str: First argument passed to printf to copy parts of and buffer structure
+ * @args: Variadic argument list passed from _printf
+ *
+ * Return: 1 if no issues, -1 else
  */
-int is_printable(const char *str)
+int fill_buffer(char *buffer, int *index, const char *str, va_list args)
 {
-	int i, valid;
+	int i = 0, output = 1;
 
-	valid = 1;
-	if (!str)
-		return (0);
-
-	i = 0;
-	while (str[i])
+	while (str[i] && output != -1)
 	{
 		if (str[i] == '%')
 		{
-			if (str[i + 1] == 0)
-				valid = 0;
+			output = vartype_cases(buffer, index, str + i, args);
+			if (output == -1)
+				return (-1);
 			i++;
 		}
-		else if (str[i] < 1)
-			valid = 0;
+		else if (*index < 1023)
+		{
+			buffer[*index] = str[i];
+			(*index)++;
+		}
+		else
+			return (-1);
 		i++;
 	}
-	return (valid);
+	return (output);
 }
 
 /**
  * _printf - Main printf function, calls all the others functions
- * @str: Given string to print & replace the % in
+ *
+ * @str: Given string to print & replace %? in
  *
  * Return: Number of characters printed or -1 if error
  */
 int _printf(const char *str, ...)
 {
-	int i, length;
+	int output, index;
+	char *buffer;
 	va_list args;
 
-	if (!is_printable(str))
+	if (!str || strlen(str) >= 1024)
 		return (-1);
-	length = 0;
+
+	buffer = calloc(1024, sizeof(char));
+	if (!buffer)
+		return (-1);
+
+	index = 0;
 	va_start(args, str);
-	for (i = 0; str[i]; i++)
-	{
-		if (str[i] == '%' && type_check(str[++i]))
-			print_vartype(str[i], args, &length);
-		else
-			_put_char(str[i], &length);
-	}
+	output = fill_buffer(buffer, &index, str, args);
 	va_end(args);
-	return (length);
+	if (output == -1)
+	{
+		free(buffer);
+		return (-1);
+	}
+	output = print_buffer(buffer, &index);
+	free(buffer);
+	return (output);
 }

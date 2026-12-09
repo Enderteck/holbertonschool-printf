@@ -45,35 +45,39 @@ _printf("Nombre: %d", 20);
 
 > Output: Nombre: 20
 
-## Schéma d'execution simplifiée:
+## Explication d'execution simplifiée:
 
-![Execution flowchart](https://github.com/Enderteck/correction-printf/blob/main/Sch%C3%A9ma.jpg)
+La fonction _printf récupère la suite de caractère passée puis remplace les variables marquées par des % par leur valeur pasée en argument sous un format texte spécifié par une lettre après le %. La fonction peut imprimer 1023 caractères.
 
 ## Descriptions des fonctions du programme:
 
-- [x] **int _printf(char *str, ...)**:
+- [x] **int _printf(const char *format, ...)**:
 <br> Fonction principale appelée pour afficher du texte, elle apelle toutes les autres.
-- [x] **int is_printable(const char *str)**:
-<br> Vérifie que la suite de caractère envoiyée peut être imprimée, en renvoyant 1 quand c'est le cas et 0 dans l'autre.
-- [x] **void _put_char(char c, int *length)**:
-<br> Permet d'imprimer les caractères (`%c`).
-- [x] **void _put_str(char *str, int *length)**:
-<br> Permet d'imprimer les suites de caractères (`%s`).
-- [x] **void _put_int(int nbr, int *length)**:
-<br> Permet d'imprimer les nombres entiers (`%i` & `%d`).
-- [x] **void _put_u_int(unsigned int nbr, int *length)**: 
-<br> Permet d'imprimer les nombres entiers non signés (`%u`).
-- [x] **void _put_u_int_octal(unsigned int nbr, int *length)**:
-<br> Permet d'imprimer les nombres entiers sans signes en format octal (`%o`).
-- [x] **void _put_u_int_hexa(unsigned int nbr, int uprcase, int *length)**:
-<br> Permet d'imprimer les nombres entiers sans signes en format hexadécimal. Recoit 0 dans `uprcase` pour les minuscules et 1 pour les majuscules
+
+- [x] **int fill_buffer(char *buffer, int *index, const char *str, va_list args)**:
+<br> Remplit le buffer du texte normal et apelle la fonction de tri s'il faut.
+
+- [x] **int vartype_cases(char *buffer, int *index, const char *format, va_list args)**:
+<br> Trouve le type de variable spécifié par un spécificateur de format '%' pour utiliser la bonne fonctuion d'écriture dans le buffer.
+
+- [x] **int _put_str(char *buffer, int *index, char *str, int size)**:
+<br> Ajoute une suite de caractère au buffer.
+
+- [x] **int _put_int(char *buffer, int *index, int nbr)**:
+<br> Ajoute une varible `int` au buffer en la convertissant en chiffre uns par uns.
+
+- [x] **int _put_u_int(char *buffer, int *index, unsigned int nbr, unsigned int base)**:
+<br> Ajoute une varible `unsigned int` au buffer en la convertissant en chiffre, selon une base décimale, uns par uns.
+
+- [x] **int print_buffer(char *buffer, int *index)**:
+<br> Imprime le buffer quand appelé.
 
 # Spécifications de la fonction _printf:
 
 ## Peut imprimer:{#formats}
 
+- [x] La suite de caractère passée sans `%`
 - [x] Les `%` avec `%%`
-- [x] La suite de caractère passée en remplçant les `%?`
 - [x] Les nombres entiers avec `%d` & `%i`
 - [x] Les nombres entiers naturels avec `%u`
 - [x] Les nombres entiers en octal avec `%o`
@@ -85,24 +89,24 @@ _printf("Nombre: %d", 20);
 ## Renvoie:
 
 - [x] Le nombre de caractères qu'elle écrit
-- [x] -1 si ce n'est pas possible
+- [x] -1 si ce n'est pas possible ou s'il y a eut une erreur
 
 ## Gestion de la mémoire et limitations:
 
-Le programme ne fait pas d'allocations sur la Heap (Tas). Il n'y a donc pas de fuites de mémoires possibles.
+Le programme alloue 1024 octets sur le Tas et les libère toujours à la fin avec free.
 
 # Organisation des fichiers:
 
 ## _printf.c:
 
 Fichier principal de logique.
-C'est lui qui contient la fonction `_printf`, la fonction de vérification de la suite de caractères passée à `_printf`, et la logique de choix de la fonction utilisée pour imprimer chaque type de variable.
-Il contient aussi la fonction d'impression la plus utilisée, `_putchar`, capable d'imprimer un caractère.
+C'est lui qui contient la fonction `_printf`, la fonction qui détermine la fonction utilisée pour converte chaque type de variable.
+Il contient aussi la fonction d'impression finale `print_buffer`.
 
-## print_functions.c:
+## write_variable_types.c:
 
-Fonctions qui permettent l'impresion de chaque type de variable.
-Il contient donc les fonctions pour imprimer les suites de caractères, les entiers, et les entiers sans signes, en décimal, octal ou hexadécimal.
+Fonctions qui permettent l'ajout au buffer de chaque type de variable.
+Il contient donc les fonctions pour gérer les suites de caractères, les entiers, et les entiers sans signes, à écrire dans le buffer en décimal, octal ou hexadécimal.
 
 ## main.c:
 
